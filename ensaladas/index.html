@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Vivir Saludable · Recetario</title>
+<meta name="description" content="Ensaladas en Frasco, 20 Salsas y más recetarios saludables en PDF.">
+<meta name="theme-color" content="#ffffff">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+var PIXEL_ID='1249546957631462'; // Ensaladas MX - Recetario
+try{ if(PIXEL_ID){ fbq('init',PIXEL_ID); fbq('track','PageView'); } }catch(e){}
+function track(ev,d){ try{ if(PIXEL_ID) fbq('track',ev,d||{}); }catch(e){} }
+/* ===== CONFIGURACIÓN ===== */
+var PERSONA='Vivir Saludable 🥗';   // nombre (pendiente)
+var AVATAR='avatar.jpg';
+var VIDEO='video.mp4', VIDEO_POSTER='poster.jpg';
+var PAY={ p99:'https://xpag.global/pay/p9hH8bB9', p139:'https://xpag.global/pay/sGJtRKwh', p169:'https://xpag.global/pay/qwyHQy1r' };
+var DOCS=[
+ {k:'ens',name:'Ensaladas en Frasco.pdf',size:'4.2 MB',pages:24},
+ {k:'sal',name:'20 Salsas y Untables Caseros.pdf',size:'4.0 MB',pages:21},
+ {k:'con',name:'Cómo Conservar la Ensalada 1 Semana.pdf',size:'2.4 MB',pages:12},
+ {k:'top',name:'Toppings Crujientes y Proteínas.pdf',size:'4.8 MB',pages:21},
+ {k:'pre',name:'Prepara y Listo · Cocina Semanal.pdf',size:'3.4 MB',pages:18},
+ {k:'d7',name:'7 Días de Comida Antiinflamatoria.pdf',size:'5.2 MB',pages:26}
+];
+var PREVIEW_N=6; // páginas de muestra por recetario (pv/<k>0..5.jpg)
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#0f1419;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#fff;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #efefef;background:#fff;position:relative;z-index:2}
+.hd .bk{font-size:22px;color:#111;width:18px}
+.hd .av{position:relative}
+.hd .av img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
+.hd .av:after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#2ecc71;border:2px solid #fff}
+.hd .nm{flex:1;min-width:0}
+.hd .nm b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .nm small{font-size:12px;color:#8a8d91}
+.hd .ic{display:flex;gap:18px;color:#3797f0}
+.hd .ic svg{width:22px;height:22px}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px 18px;display:flex;flex-direction:column;gap:4px;scroll-behavior:smooth}
+.day{align-self:center;font-size:11px;color:#8a8d91;margin:4px 0 10px;font-weight:500}
+.row{display:flex;align-items:flex-end;gap:8px;max-width:86%;animation:pop .25s ease-out}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.row .pf{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.row.me .pf{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.b{background:#efefef;border-radius:20px;padding:10px 14px;font-size:15px;line-height:1.38;word-wrap:break-word}
+.row.me .b{background:#3797f0;color:#fff}
+.b b{font-weight:700}
+.b.media{padding:0;background:none;overflow:hidden;border-radius:18px}
+.b.media img,.b.media video{display:block;width:100%;max-width:260px;border-radius:18px;background:#000}
+.doc{background:#efefef;border-radius:18px;width:250px;overflow:hidden}
+.doc .top{display:flex;align-items:center;gap:12px;padding:12px}
+.doc .ico{width:44px;height:44px;border-radius:10px;background:#f6d4d6;display:flex;align-items:center;justify-content:center;flex:none}
+.doc .ico svg{width:22px;height:22px}
+.doc .fn{min-width:0}
+.doc .fn b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .fn small{font-size:12px;color:#8a8d91}
+.doc button{width:100%;border:0;border-top:1px solid #dcdcdc;background:none;padding:11px;font-size:14px;color:#3797f0;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:inherit}
+.doc button svg{width:16px;height:16px}
+.typing{display:flex;gap:4px;padding:13px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9a9a9a;animation:bl 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.opts{display:flex;flex-direction:column;gap:8px;align-self:flex-end;width:82%;margin:8px 0 4px;animation:pop .3s ease-out}
+.opt{border:1.5px solid #3797f0;background:#fff;color:#3797f0;border-radius:22px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center}
+.opt.hl{background:#3797f0;color:#fff}
+.opt.pay{display:block;text-decoration:none;background:#1aa34a;border-color:#1aa34a;color:#fff;border-radius:12px;padding:15px 16px;font-size:16px;box-shadow:0 4px 14px rgba(26,163,74,.3)}
+.opt.sm{border:0;background:none;color:#8a8d91;font-size:13.5px;padding:4px;text-decoration:underline}
+.opt:active{transform:scale(.98)}
+.cp{display:flex;align-items:center;gap:10px;padding:8px 12px 12px;border-top:1px solid #f3f3f3}
+.cp .pl{width:32px;height:32px;border-radius:50%;background:#3797f0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.cp .in{flex:1;background:#efefef;border-radius:20px;padding:10px 14px;color:#8a8d91;font-size:15px}
+.cp .lk{font-size:22px}
+/* visor */
+.vw{position:fixed;inset:0;background:rgba(15,20,25,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.vw.on{display:flex}
+.vb{background:#fff;width:100%;max-width:440px;max-height:100%;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vh{background:#1f2a44;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.vh .ri{width:30px;height:30px;border-radius:8px;background:#e5484d;display:flex;align-items:center;justify-content:center;flex:none}
+.vh .ri svg{width:16px;height:16px}
+.vh .tt{flex:1;min-width:0}
+.vh .tt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vh .tt small{font-size:11.5px;opacity:.7}
+.vh .x{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;font-size:16px;cursor:pointer}
+.vs{position:relative;background:#dfe5ee;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+.vs img{max-width:100%;max-height:62dvh;display:block;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .25s;transform-origin:center}
+.zm{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
+.zm button{width:32px;height:32px;border-radius:50%;border:0;background:#1f2a44;color:#fff;font-size:17px;cursor:pointer;opacity:.9}
+.lock{width:100%;max-width:340px;aspect-ratio:.72;border-radius:8px;background:linear-gradient(160deg,#2f8f5b,#1e6b43);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;gap:12px}
+.lock .lc{font-size:42px}
+.lock b{font-size:20px;line-height:1.25}
+.lock p{font-size:14.5px;opacity:.92;line-height:1.4}
+.lock button{margin-top:6px;border:0;background:#fff;color:#1e6b43;font-weight:700;font-size:15px;border-radius:22px;padding:12px 20px;cursor:pointer;font-family:inherit}
+.vf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}
+.nav{display:flex;align-items:center;gap:10px}
+.nav button{width:34px;height:34px;border-radius:50%;border:0;background:#1f2a44;color:#fff;font-size:16px;cursor:pointer}
+.nav button:disabled{background:#e4e7ec;color:#aab}
+.nav .ct{background:#1f2a44;color:#fff;border-radius:18px;padding:7px 14px;font-size:13px;font-weight:600;min-width:64px;text-align:center}
+.back{border:0;background:#1f2a44;color:#fff;border-radius:18px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="hd">
+  <span class="bk">‹</span>
+  <span class="av"><img id="hav" alt=""></span>
+  <div class="nm"><b id="hn"></b><small id="st">en línea</small></div>
+  <div class="ic">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg>
+  </div>
+ </div>
+ <div class="msgs" id="m"><div class="day" id="day"></div></div>
+ <div class="cp"><span class="pl">+</span><span class="in">Mensaje...</span><span class="lk">👍</span></div>
+</div>
+
+<div class="vw" id="vw">
+ <div class="vb">
+  <div class="vh">
+   <span class="ri"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 1.5L18.5 8H14z"/></svg></span>
+   <div class="tt"><b id="vt"></b><small id="vc"></small></div>
+   <button class="x" id="vx" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="vs" id="vs"></div>
+  <div class="vf">
+   <div class="nav"><button id="vp" aria-label="Anterior">‹</button><span class="ct" id="vn"></span><button id="vnx" aria-label="Siguiente">›</button></div>
+   <button class="back" id="vbk">← Volver</button>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+var M=document.getElementById('m'),ST=document.getElementById('st');
+document.getElementById('hav').src=AVATAR; document.getElementById('hn').textContent=PERSONA;
+document.getElementById('day').textContent='Hoy '+now();
+function now(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function scroll(){M.scrollTop=M.scrollHeight;}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)});}
+function row(inner,me){var r=document.createElement('div');r.className='row'+(me?' me':'');r.innerHTML='<img class="pf" src="'+AVATAR+'" alt="">'+inner;M.appendChild(r);scroll();return r;}
+async function typing(ms){ST.textContent='escribiendo...';var r=row('<div class="b typing"><i></i><i></i><i></i></div>');await sleep(ms);r.remove();ST.textContent='en línea';}
+function add(html,me){return row('<div class="b">'+html+'</div>',me);}
+function img(src){var r=row('<div class="b media"><img src="'+src+'" alt=""></div>');r.querySelector('img').onload=scroll;}
+function video(){var r=row('<div class="b media"><video src="'+VIDEO+'" poster="'+VIDEO_POSTER+'" controls playsinline preload="metadata"></video></div>');var v=r.querySelector('video');v.addEventListener('play',function(){track('ViewContent',{content_name:'video'});},{once:true});v.onloadedmetadata=scroll;}
+var PDF='<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>';
+var EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function doc(d){var r=row('<div class="doc"><div class="top"><span class="ico">'+PDF+'</span><div class="fn"><b>'+d.name+'</b><small>'+d.size+' · '+d.pages+' páginas</small></div></div><button>'+EYE+' Ver recetario</button></div>');r.querySelector('button').onclick=function(){openV(d)};}
+function options(list){return new Promise(function(res){var w=document.createElement('div');w.className='opts';list.forEach(function(o){var x=document.createElement('button');x.className='opt'+(o.hl?' hl':'');x.innerHTML=o.t;x.onclick=function(){w.remove();res(o);};w.appendChild(x);});M.appendChild(w);scroll();});}
+
+/* visor */
+var VW=document.getElementById('vw'),VS=document.getElementById('vs'),cur=null,pi=0,z=1;
+function renderV(){var total=PREVIEW_N+1;z=1;
+ document.getElementById('vn').textContent=(pi+1)+' / '+total;
+ document.getElementById('vp').disabled=pi===0;document.getElementById('vnx').disabled=pi===total-1;
+ if(pi<PREVIEW_N){VS.innerHTML='<img src="pv/'+cur.k+pi+'.jpg" alt=""><div class="zm"><button data-z="1">＋</button><button data-z="-1">－</button></div>';
+  VS.querySelectorAll('.zm button').forEach(function(b){b.onclick=function(){z=Math.max(1,Math.min(2.4,z+(+b.dataset.z)*.5));VS.querySelector('img').style.transform='scale('+z+')';};});}
+ else{VS.innerHTML='<div class="lock"><span class="lc">🔒</span><b>Esta es solo una muestra</b><p>El recetario completo tiene <b>'+cur.pages+' páginas</b>. Recíbelo completo junto con los demás recetarios 💚</p><button id="lk">Quiero recibirlo</button></div>';
+  document.getElementById('lk').onclick=function(){closeV();scroll();};}
+ [1,2].forEach(function(o){var n=pi+o;if(n<PREVIEW_N){var i=new Image();i.src='pv/'+cur.k+n+'.jpg';}});}
+function openV(d){cur=d;pi=0;document.getElementById('vt').textContent=d.name;document.getElementById('vc').textContent='Vista previa · '+d.pages+' páginas';renderV();VW.classList.add('on');track('ViewContent',{content_name:'preview '+d.k});}
+function closeV(){VW.classList.remove('on');}
+document.getElementById('vp').onclick=function(){if(pi>0){pi--;renderV();}};
+document.getElementById('vnx').onclick=function(){if(pi<PREVIEW_N){pi++;renderV();}};
+document.getElementById('vx').onclick=closeV;document.getElementById('vbk').onclick=closeV;
+VW.onclick=function(e){if(e.target===VW)closeV();};
+var sx=null;VS.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+VS.addEventListener('touchend',function(e){if(sx===null||z>1)return;var dx=e.changedTouches[0].clientX-sx;if(dx<-40&&pi<PREVIEW_N){pi++;renderV();}else if(dx>40&&pi>0){pi--;renderV();}sx=null;});
+
+async function run(){
+ await sleep(800); await typing(1400);
+ add('Hola ✨<br>Qué alegría tenerte por aquí 💛📖');
+ await typing(2200);
+ add('Nos encanta saber que este espacio llega a personas que desean mejorar su alimentación y disfrutar de comidas deliciosas cuidando su salud. 🙏✨');
+ await sleep(600); video();
+ await sleep(1500); await typing(1800);
+ add('🥗 Aquí recibirás el mejor material para crear ensaladas frescas y saludables, y salsas y aderezos cremosos irresistibles todos los días.');
+ await typing(1600);
+ add('<b>Mira todo lo que vas a recibir</b> 👇<br>Toca en <b>“Ver recetario”</b> para ver algunas páginas por dentro');
+ for(var i=0;i<DOCS.length;i++){ await sleep(700); doc(DOCS[i]); }
+ await sleep(900); await typing(1800);
+ add('🫙 Ensaladas en Frasco · 🥣 20 Salsas · ❄️ Cómo Conservar 1 Semana · 🌰 Toppings Crujientes · 🍱 Prepara y Listo · 🌿 7 Días Antiinflamatoria<br><br>📘 Todo en PDF, práctico, visual y fácil de usar desde el primer día.');
+ await typing(1800);
+ add('✨ Recibe tu material del <b>Recetario Saludable</b> y comienza hoy a disfrutar de la comida con claridad y sin preocupaciones.<br><br>📩 Da clic en <b>“Recibir material”</b> 👇');
+ track('Lead');
+ await options([{t:'📩 Recibir material',hl:true}]);
+ add('📩 Recibir material',true);
+ await typing(2200); add('💛 Queremos ser muy <b>transparentes</b> contigo.<br><br>Este proyecto se sostiene con el aporte de cada persona que recibe el material 🙏 Elige el aporte que te quede mejor:');
+ await typing(1800); add('💚 <b>$99 MXN</b> · Ensaladas en Frasco + 20 Salsas + Cómo Conservar 1 Semana<br><br>⭐ <b>$139 MXN</b> · Lo mismo, si quieres apoyar un poquito más el proyecto 🙏<br><br>👑 <b>$169 MXN</b> · <b>Todo el material</b>: lo anterior + Toppings Crujientes, Prepara y Listo y 7 Días Antiinflamatoria + te lo mando también por WhatsApp');
+ await typing(1500); add('💳 Pagas en efectivo en <b>OXXO</b> o por transferencia <b>SPEI</b>, en pesos mexicanos. <b>En cuanto pagas, te llega todo al correo</b>: lo descargas y es tuyo para siempre 💌');
+ var o=await options([{t:'💚 $99 MXN',k:'p99',v:99},{t:'⭐ $139 MXN · el favorito',k:'p139',v:139,hl:true},{t:'👑 $169 MXN · todo el material',k:'p169',v:169}]);
+ add(o.t,true);
+ await typing(1200); add('¡Perfecto! 🥰 Toca el botón para hacer tu pago seguro (OXXO o SPEI). En cuanto se confirma, te llega todo al correo 💌');
+ var u=PAY[o.k], w=document.createElement('div'); w.className='opts';
+ w.innerHTML='<a class="opt pay" href="'+u+'">🔒 Ir al pago seguro · $'+o.v+' MXN</a><button class="opt sm">Cambiar de plan</button>';
+ w.querySelector('.pay').onclick=function(){track('InitiateCheckout',{value:o.v,currency:'MXN',content_name:'Ensaladas '+o.k});};
+ w.querySelector('.sm').onclick=function(){w.remove();add('Quiero cambiar de plan',true);(async function(){await typing(800);add('¡Claro! Elige otra vez 👇');pick();})();};
+ M.appendChild(w); scroll();
+}
+async function pick(){
+ var o=await options([{t:'💚 $99 MXN',k:'p99',v:99},{t:'⭐ $139 MXN · el favorito',k:'p139',v:139,hl:true},{t:'👑 $169 MXN · todo el material',k:'p169',v:169}]);
+ add(o.t,true);
+ await typing(1000); add('¡Listo! Toca el botón para pagar 👇');
+ var u=PAY[o.k], w=document.createElement('div'); w.className='opts';
+ w.innerHTML='<a class="opt pay" href="'+u+'">🔒 Ir al pago seguro · $'+o.v+' MXN</a><button class="opt sm">Cambiar de plan</button>';
+ w.querySelector('.pay').onclick=function(){track('InitiateCheckout',{value:o.v,currency:'MXN',content_name:'Ensaladas '+o.k});};
+ w.querySelector('.sm').onclick=function(){w.remove();add('Quiero cambiar de plan',true);(async function(){await typing(800);add('¡Claro! Elige otra vez 👇');pick();})();};
+ M.appendChild(w); scroll();
+}
+run();
+})();
+</script>
+</body>
+</html>
