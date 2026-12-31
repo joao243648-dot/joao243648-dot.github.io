@@ -11,8 +11,9 @@
 var PIXEL_ID='1751527939858787';
 try{ if(PIXEL_ID){ fbq('init',PIXEL_ID); fbq('track','PageView'); fbq('track','ViewContent',{content_name:'Recetario Flor de Jamaica',value:99,currency:'MXN'}); } }catch(e){}
 function track(ev,data){ try{ if(PIXEL_ID) fbq('track',ev,data||{}); }catch(e){} }
-var CHECKOUT_PREMIUM='https://xpag.global/pay/AYm5k38h'; // link de pago único $99 MXN (todo incluido)
-function buy(){ track('InitiateCheckout',{value:99,currency:'MXN',content_name:'Recetario completo'}); location.href=CHECKOUT_PREMIUM; return false; }
+var CHECKOUT_BASICO='https://xpag.global/pay/RT1upfx9'; // Plan Básico $49 MXN
+var CHECKOUT_PREMIUM='https://xpag.global/pay/AYm5k38h'; // Plan Completo $99 MXN (todo incluido)
+function buy(p){ var b=(p==='basico'), v=b?49:99; track('InitiateCheckout',{value:v,currency:'MXN',content_name:b?'Plan basico':'Recetario completo'}); location.href=b?CHECKOUT_BASICO:CHECKOUT_PREMIUM; return false; }
 </script>
 <style>
 :root{--vino:#7A0F2A;--rojo:#B3123A;--verde:#1FB35A;--verde2:#168A45;--crema:#FFF7F2;--texto:#24161A;--gris:#6B5A5E;--oro:#F4B400}
@@ -52,11 +53,20 @@ h2{font-size:23px;line-height:1.2;font-weight:900;text-align:center;margin-botto
 .gift{text-align:center;margin-bottom:6px}
 .gift .tag{display:inline-block;background:var(--rojo);color:#fff;font-weight:900;font-size:13px;border-radius:99px;padding:6px 14px;margin-bottom:10px}
 .bonus{display:grid;gap:12px;margin:14px 0 20px}
-.bonus div{background:#fff;border:2px dashed var(--oro);border-radius:14px;padding:14px 16px}
-.bonus small{display:block;font-size:12px;font-weight:900;color:var(--rojo);text-transform:uppercase}
-.bonus b{display:block;font-size:17px;margin:2px 0}
-.bonus p{font-size:14.5px;color:var(--gris)}
-.bonus .free{display:inline-block;margin-top:8px;background:#E8F8EE;color:var(--verde2);font-weight:900;font-size:13px;border-radius:99px;padding:3px 12px}
+.bonus>div{position:relative;display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 18px rgba(122,15,42,.12)}
+.bonus .bn{position:absolute;top:-8px;left:-4px;background:var(--rojo);color:#fff;font-size:11px;font-weight:900;border-radius:6px;padding:2px 8px}
+.bonus img{flex:0 0 86px;width:86px;height:86px;object-fit:contain;border-radius:8px}
+.bonus b{display:block;font-size:16px;margin:2px 0;color:var(--vino)}
+.bonus p{font-size:13.5px;color:var(--gris)}
+.bonus s{color:#9b8a8d;font-weight:800;font-size:13.5px;margin-right:8px}
+.bonus .free{display:inline-block;margin-top:6px;background:#E8F8EE;color:var(--verde2);font-weight:900;font-size:12.5px;border-radius:99px;padding:3px 10px}
+.plans{display:grid;gap:26px;max-width:420px;margin:0 auto}
+.plan.basic{border-color:#E7D6CF;box-shadow:none}
+.plan.basic .rib{background:#FFE9D6;color:#C8410F}
+.plan.basic .price{color:var(--texto);font-size:46px}
+.plan .gifts{list-style:none;margin:-6px auto 16px;max-width:340px;text-align:left}
+.plan .gifts li::before{content:"🎁";font-size:14px;top:6px}
+.plan .gh{font-size:13px;font-weight:900;color:var(--rojo);text-transform:uppercase;margin-bottom:4px}
 .plan{max-width:420px;margin:0 auto;background:#fff;border:3px solid var(--verde);border-radius:18px;padding:24px 18px 20px;text-align:center;position:relative;box-shadow:0 16px 36px rgba(31,179,90,.22)}
 .plan .rib{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--rojo);color:#fff;font-weight:900;font-size:12.5px;padding:6px 16px;border-radius:99px;white-space:nowrap;text-transform:uppercase}
 .plan h3{font-size:21px;font-weight:900;text-transform:uppercase;color:var(--vino);margin:6px 0 4px}
@@ -163,35 +173,55 @@ h2{font-size:23px;line-height:1.2;font-weight:900;text-align:center;margin-botto
  <div class="w">
   <div class="gift"><span class="tag">🎁 REGALO ESPECIAL</span><h2>Compra hoy y recibe + 4 extras</h2></div>
   <div class="bonus">
-   <div><small>Extra 1</small><b>📅 Reto de 21 días con flor de jamaica</b><p>Qué receta preparar cada día, con la lista de compras de cada semana.</p><span class="free">✓ GRATIS HOY</span></div>
-   <div><small>Extra 2</small><b>🍵 30 Tés e Infusiones Naturales</b><p>Canela, jengibre, manzanilla, cáscara de piña, tejocote y más.</p><span class="free">✓ GRATIS HOY</span></div>
-   <div><small>Extra 3</small><b>⚠️ Los errores al preparar jamaica</b><p>Por qué sale amarga, cuánto dura en el refri y cómo elegir buena flor.</p><span class="free">✓ GRATIS HOY</span></div>
-   <div><small>Extra 4</small><b>🛒 Lista del súper para la semana</b><p>Todo lo que necesitas comprar, ordenado por sección.</p><span class="free">✓ GRATIS HOY</span></div>
+   <div><span class="bn">EXTRA 1</span><img src="b1.jpg" alt="Reto de 21 días con flor de jamaica" loading="lazy"><span><b>Reto de 21 días con flor de jamaica</b><p>Qué receta preparar cada día, con la lista de compras de cada semana.</p><s>$79</s><span class="free">✓ GRATIS HOY</span></span></div>
+   <div><span class="bn">EXTRA 2</span><img src="b2.jpg" alt="30 Tés e Infusiones Naturales" loading="lazy"><span><b>30 Tés e Infusiones Naturales</b><p>Canela, jengibre, manzanilla, cáscara de piña, tejocote y más.</p><s>$59</s><span class="free">✓ GRATIS HOY</span></span></div>
+   <div><span class="bn">EXTRA 3</span><img src="b3.jpg" alt="Los errores al preparar jamaica" loading="lazy"><span><b>Los errores al preparar jamaica</b><p>Por qué sale amarga, cuánto dura en el refri y cómo elegir buena flor.</p><s>$39</s><span class="free">✓ GRATIS HOY</span></span></div>
+   <div><span class="bn">EXTRA 4</span><img src="b4.jpg" alt="Lista del súper para la semana" loading="lazy"><span><b>Lista del súper para la semana</b><p>Todo lo que necesitas comprar, ordenado por sección.</p><s>$29</s><span class="free">✓ GRATIS HOY</span></span></div>
   </div>
+  <p class="desc" style="font-weight:800;color:var(--verde2)">💚 Los 4 extras vienen GRATIS en el Plan Completo</p>
  </div>
 </section>
 
 <section class="alt" id="oferta">
  <div class="w">
-  <h2>Llévate todo hoy</h2>
+  <h2>Elige tu plan</h2>
+  <p class="desc">Oferta especial por tiempo limitado · Acceso inmediato</p>
+  <div class="plans">
+  <div class="plan basic">
+   <span class="rib">⚡ Plan básico</span>
+   <h3>50 Recetas con Flor de Jamaica</h3>
+   <ul>
+    <li>50 recetas con flor de jamaica en 6 capítulos</li>
+    <li>Acceso de por vida</li>
+    <li>Entrega inmediata por correo</li>
+   </ul>
+   <div class="old">Antes $99 MXN</div>
+   <div class="price"><small>$</small>49<small> MXN</small></div>
+   <div class="once">Pago único · OXXO o SPEI</div>
+   <a class="cta" href="#" onclick="return buy('basico')" style="animation:none">Comprar ahora</a>
+  </div>
   <div class="plan">
-   <span class="rib">🔥 Todo incluido</span>
+   <span class="rib">🔥 Más vendido · Todo incluido</span>
    <h3>Recetario completo de la Comadre</h3>
    <img class="cov" src="cover.jpg" alt="Portada del recetario Flor de Jamaica" loading="lazy">
    <ul>
     <li>50 recetas con flor de jamaica en 6 capítulos</li>
-    <li><b>Reto de 21 días</b> con flor de jamaica</li>
-    <li><b>30 Tés e Infusiones Naturales</b></li>
-    <li>Extra: Los errores al preparar jamaica</li>
-    <li>Extra: Lista del súper para la semana</li>
     <li>Acceso de por vida, en el celular o impreso</li>
     <li><b>📲 Entrega inmediata por WhatsApp y correo</b></li>
+   </ul>
+   <div class="gh">Bonos exclusivos:</div>
+   <ul class="gifts">
+    <li><b>Reto de 21 días</b> con flor de jamaica</li>
+    <li><b>30 Tés e Infusiones Naturales</b></li>
+    <li>Los errores al preparar jamaica</li>
+    <li>Lista del súper para la semana</li>
    </ul>
    <div class="old">Antes $169 MXN</div>
    <div class="price"><small>$</small>99<small> MXN</small></div>
    <div class="once">Pago único · Sin mensualidades · OXXO o SPEI</div>
-   <a class="cta" href="#" onclick="return buy()">Comprar ahora ➜</a>
+   <a class="cta" href="#" onclick="return buy('completo')">Comprar ahora ➜</a>
    <p class="secure">🔒 Pago seguro · Precio especial termina en <b class="tmr">14:00</b></p>
+  </div>
   </div>
  </div>
 </section>
@@ -229,7 +259,7 @@ h2{font-size:23px;line-height:1.2;font-weight:900;text-align:center;margin-botto
  <div class="w"><p class="disc">Este contenido es informativo y no sustituye la consulta con un profesional de la salud. Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.<br>© 2026 Recetario de la Comadre</p></div>
 </section>
 
-<div class="sticky" id="sticky"><a class="cta" href="#oferta">¡Quiero las 50 recetas! · $99</a></div>
+<div class="sticky" id="sticky"><a class="cta" href="#oferta">¡Quiero las recetas! · desde $49</a></div>
 <script>
 (function(){var s=document.getElementById('sticky'),o=document.getElementById('oferta');
 function f(){var r=o.getBoundingClientRect();s.classList.toggle('on',scrollY>600&&!(r.top<innerHeight&&r.bottom>0));}
